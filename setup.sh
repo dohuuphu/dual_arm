@@ -45,6 +45,11 @@
 # I19 Test in PASS nhưng unit báo failed/timeout và chậm thêm 90 s -> tiến trình con omni.telemetry lờ SIGTERM
 #     -> run.sh đặt KillSignal=SIGKILL.
 # I20 systemd-run hiểu ./setup.sh theo thư mục đang gọi, không theo --working-directory -> luôn dùng đường dẫn tuyệt đối.
+# I21 nvidia/Cosmos-Reason2-2B khoá quyền tải -> fetch_groot.py đổi tên backbone sang Qwen/Qwen3-VL-2B-Instruct trong groot_run/.
+# I22 Camera.data.pos_w của Isaac chỉ đọc lúc khởi tạo -> đặt update_latest_camera_pose=True khi đo pose camera.
+# I23 Camera cổ tay đặt đúng vị trí DexJoCo-X bị cổ tay OpenArm che -> wrist_cam_shift_tcp trong dexjocox_bridge.json.
+# I24 Wuji đời 1 và Hand 2.2 ngược dấu khớp MCP gập/dạng -> finger_sign trong dexjocox_bridge.json.
+# I25 curl tải safetensors bị ngắt HTTP/2 -> dùng huggingface_hub.snapshot_download.
 # I09 Sửa setup.sh khi nó đang chạy làm bash đọc sai -> ghi file mới rồi mv đè.
 # ===========================================================================================================
 set -Eeuo pipefail
@@ -102,17 +107,12 @@ pack(){ local o=setup_standalone.sh; sed '/^__PAYLOAD__$/q' setup.sh > $o.new
 do_test(){ .venv/bin/python openarm_wuji/tests/test_urdf.py; T=900 ./run.sh multi openarm_wuji/tests/test_multi_env.py
   T=3600 ./run.sh joint openarm_wuji/scripts/smoke_tests.py --suite joint; T=3600 ./run.sh ik openarm_wuji/scripts/smoke_tests.py --suite ik; }
 do_asset(){ .venv6/bin/python openarm_wuji/scripts/build_urdf.py; ./run.sh convert openarm_wuji/scripts/convert_usd.py; }
-GROOT_REV=8e5ffe5233e68b6954b6316787fee8ee02a80396
 do_groot(){ [ -x .venv_mj/bin/python ] || uv venv -q --python 3.11 .venv_mj
   local mj; mj=$(grep -hoE "mujoco[-=]+[0-9.]+[0-9]" -r repos/DexJoCo-X/requirements repos/DexJoCo-X/simulator/pyproject.toml | grep -oE "[0-9.]+$" | sort -V | tail -1)
   uv pip install -q --python .venv_mj/bin/python "mujoco==$mj" numpy==1.26.4 PyOpenGL==3.1.10 gymnasium==1.0.0 dm-robotics-transformations==0.9.0 \
     opencv-python-headless==4.11.0.86 imageio==2.38.1 imageio-ffmpeg==0.6.0 pyyaml scipy pyarrow==19.0.1 pandas==2.3.3 threadpoolctl websockets msgpack
   ( cd repos/Isaac-GR00T && UV_PROJECT_ENVIRONMENT="$ROOT/.venv_groot" uv sync --frozen )
-  local D=policies/groot_dexjocox W=policies/groot_run f
-  .venv_groot/bin/python -c 'import sys;from huggingface_hub import snapshot_download as d;d("CSI-Dex/groot-n17-dexjoco-x-bimanual3task-7hand-60k",revision=sys.argv[1],local_dir=sys.argv[2])' "$GROOT_REV" "$D"
-  # groot_run = checkpoint gốc, chỉ đổi backbone sang bản Qwen tải được không cần xin quyền
-  mkdir -p $W; for f in $D/*; do ln -sfn "../groot_dexjocox/${f##*/}" "$W/${f##*/}"; done
-  for f in config.json processor_config.json; do rm -f "$W/$f"; sed 's#nvidia/Cosmos-Reason2-2B#Qwen/Qwen3-VL-2B-Instruct#' "$D/$f" > "$W/$f"; done; }
+  .venv_groot/bin/python policies/fetch_groot.py; }
 do_check(){ "$PY" -c 'import torch,isaacsim,isaaclab;from importlib.metadata import version as v;print({k:v(k) for k in ("isaacsim","isaaclab","torch","rsl-rl-lib","warp-lang","numpy")},torch.cuda.is_available(),torch.cuda.get_arch_list()[-1])'; }
 step(){ if [ "$1" != check ] && [ "$1" != test ] && [ -e ".done/$1" ]; then log "$1: đã xong, bỏ qua"; return; fi
   log "$1: bắt đầu"; "do_$1"; touch ".done/$1"; log "$1: OK"; }

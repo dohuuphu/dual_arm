@@ -1,0 +1,8 @@
+{"_": "Cầu nối DexJoCo-X (Franka + Wuji đời 1) <-> robot mình. shift: p_dexjocox = p_minh + shift (mặt bàn trùng nhau, z 0.924 so với 0.36). mount_*: khớp vị trí MCP 4 ngón, sai <= 4 mm. finger_sign: suy từ động học. *_gain: đo đáp ứng bộ điều khiển gốc mỗi bước 20 Hz.",
+ "shift": [-0.70, 0.0, 0.564],
+ "mount_to_tcp": {"right": [[0,0,-1],[-1,0,0],[0,1,0]], "left": [[0,0,-1],[1,0,0],[0,-1,0]]},
+ "mount_origin_in_tcp": {"right": [0.040,-0.001,0.028], "left": [0.040,0.001,0.028]},
+ "finger_sign": [1,1,1,1, -1,-1,1,1, -1,-1,1,1, -1,-1,1,1, -1,-1,1,1],
+ "wrist_cam_shift_tcp": {"right": [0.08,-0.03,0.0], "left": [0.08,0.09,0.0]},
+ "_shift": "Dịch camera cổ tay khỏi vị trí gốc (m, khung TCP) vì cổ tay OpenArm che; hướng nhìn và FOV giữ nguyên.",
+ "pos_gain": 0.117, "rot_gain": 0.080}

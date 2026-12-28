@@ -1,0 +1,6 @@
+# TỰ SINH bởi scripts/make_dexjocox_cameras.py từ contract DexJoCo-X. Chọn bằng OPENARM_WUJI_CAMERAS=<file>. scene = camera `front` của checkpoint; head = camera thứ 4, CHỈ để xem, không đưa vào GR00T.
+# Camera cổ tay: đã dịch theo wrist_cam_shift_tcp trong dexjocox_bridge.json
+head:        {parent: openarm_body_link0, eye: [1.35, -0.75, 0.95], target: [0.30, 0.0, 0.50], up: [0, 0, 1], width: 640, height: 480, hfov: 60}
+scene:       {parent: openarm_body_link0, eye: [-0.60000, 0.00000, 1.63600], target: [0.10711, 0.00000, 0.92889], up: [0.70711, 0.00000, 0.70711], width: 256, height: 256, hfov: 45.0}
+wrist_left:  {parent: l_mount, eye: [0.05900, -0.01200, 0.10000], target: [0.05900, -0.51200, -0.76603], up: [0.00000, 0.86603, -0.50000], width: 256, height: 256, hfov: 60.0}
+wrist_right: {parent: r_mount, eye: [0.05900, 0.01200, 0.10000], target: [0.05900, 0.51200, -0.76603], up: [-0.00000, -0.86603, -0.50000], width: 256, height: 256, hfov: 60.0}

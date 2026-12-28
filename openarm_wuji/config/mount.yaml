@@ -1,0 +1,6 @@
+# Vị trí mặt bắt vít flange Wuji trong khung link7 của OpenArm 2.0 (gốc = tâm cổ tay). Đơn vị m, độ.
+# CHƯA ĐO TRÊN ROBOT THẬT. Căn cứ mặc định: pat của kẹp chính hãng đặt tấm đế ở z=-0.040; link6 quét bán kính 0.034.
+# Mesh r_mount/l_mount của Wuji đã gồm flange + adapter. Đổi xong chạy lại: ./setup.sh asset
+left:  {flange_offset_xyz: [0.0, 0.0, -0.045], flange_rpy_deg: [0, 0, 0]}
+right: {flange_offset_xyz: [0.0, 0.0, -0.045], flange_rpy_deg: [0, 0, 0]}
+bracket_mass: 0.08   # kg, ước lượng

@@ -1,0 +1,22 @@
+# runtime dùng chung (join.sh tạo symlink) — không có dấu / cuối để khớp cả symlink
+/.venv*
+/repos
+/policies/groot_*
+# riêng từng người
+/.cache
+/.done
+/outputs
+/logs
+/env.local
+/STATUS.log
+/GOAL.md
+# sinh ra từ setup.sh asset / pack
+/openarm_wuji/src/openarm_wuji/assets/urdf
+/openarm_wuji/src/openarm_wuji/assets/usd
+/setup_standalone.sh
+__pycache__/
+*.egg-info/
+*.pyc
+*.safetensors
+*.pt
+.fresh/

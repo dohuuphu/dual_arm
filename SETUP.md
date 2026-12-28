@@ -14,7 +14,7 @@ git clone <url> dual_arm && cd dual_arm    # ổ đĩa còn ít nhất 80 GB
 
 - Cần sẵn: `uv`, `git`, `git-lfs`, driver NVIDIA ≥ 580.65.06, GPU có nhân RT, systemd user. Không cần sudo hay Docker.
 - Chạy nền: `systemd-run --user --unit=dualarm-setup --working-directory=$PWD $PWD/setup.sh`
-- Lỗi đã gặp và cách xử lý: mục ISSUES (I01–I20) ở đầu `setup.sh`.
+- Lỗi đã gặp và cách xử lý: mục ISSUES (I01–I25) ở đầu `setup.sh`.
 - Không dùng được git: `./setup.sh pack` tạo `setup_standalone.sh`, một file nhúng sẵn mã; chép sang thư mục trống rồi chạy.
 - Env và checkpoint GR00T cho `policies/`: `./setup.sh groot` (bước này **chưa chạy thử từ đầu**).
 

@@ -95,7 +95,8 @@ do_isaac6(){ ( cd repos/IsaacLab3 && UV_PROJECT_ENVIRONMENT="$ROOT/.venv6" uv sy
   uv pip install --python .venv6/bin/python --no-deps -e repos/openarm_isaac_lab
   [ ! -d openarm_wuji ] || uv pip install --python .venv6/bin/python --no-deps -e openarm_wuji
   uv pip install --python .venv6/bin/python xacro 'imageio[ffmpeg]' 'moviepy>=1.0.3,<2.0.0.dev0'; }
-do_unpack(){ local o=setup_standalone.sh; sed '/^__PAYLOAD__$/q' setup.sh > $o.new
+do_unpack(){ [ -d openarm_wuji ] && [ -e run.sh ] || unpack_payload; }
+pack(){ local o=setup_standalone.sh; sed '/^__PAYLOAD__$/q' setup.sh > $o.new
   tar cz --exclude=__pycache__ --exclude='*.egg-info' --exclude=assets/urdf --exclude=assets/usd openarm_wuji run.sh env.sh join.sh README.md SETUP.md policies/*.py | base64 >> $o.new
   chmod +x $o.new; mv $o.new $o; echo "$o: $(du -h $o | cut -f1)"; }
 do_test(){ .venv/bin/python openarm_wuji/tests/test_urdf.py; T=900 ./run.sh multi openarm_wuji/tests/test_multi_env.py

@@ -101,7 +101,7 @@ for mesh in robot.iter("mesh"):
     f = mesh.get("filename").replace("package://openarm_description", str(OA)).replace("file://", "")
     f = str(Path(f).resolve())
     if f not in seen:
-        rel = Path(f).relative_to(ROOT / "repos").as_posix().replace("/", "__").lower()
+        rel = Path(f).relative_to((ROOT / "repos").resolve()).as_posix().replace("/", "__").lower()
         rel = rel.replace("openarm_description__assets__", "oa_").replace("wuji-description__hand2__hand2_2__body__meshes__", "wuji_").replace("-", "_")
         shutil.copyfile(f, out / "meshes" / rel); seen[f] = rel
     mesh.set("filename", "meshes/" + seen[f])

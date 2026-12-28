@@ -2,6 +2,7 @@
 Nhận {state[80] vật lý theo arm40_v1, images{front,wrist_right,wrist_left} uint8 256x256, task (nhóm thống kê), prompt} -> action [25,80] vật lý:
 mỗi tay 6 delta TCP (m, rad, hệ thế giới DexJoCo-X) + 20 góc ngón Wuji đời 1; tay phải ở 0:26, trái ở 40:66."""
 import argparse, json, os, sys, threading, time, traceback
+from multiprocessing import AuthenticationError
 from multiprocessing.connection import Listener
 import numpy as np, torch
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,4 +36,7 @@ def client(c):
     except EOFError: pass
 with Listener(("127.0.0.1", a.port), authkey=os.environ.get("DUALARM_AUTHKEY", "dualarm").encode()) as L:
     print(f"RESULT serve san sang cong {a.port}, VRAM {torch.cuda.max_memory_allocated(a.device) / 1e9:.1f} GB", flush=True)
-    while True: threading.Thread(target=client, args=(L.accept(),), daemon=True).start()
+    while True:
+        try: conn = L.accept()
+        except (AuthenticationError, EOFError, ConnectionError) as e: print(f"tu choi ket noi: {type(e).__name__}", flush=True); continue  # máy chung: client lạ không được làm sập server
+        threading.Thread(target=client, args=(conn,), daemon=True).start()
